@@ -2,6 +2,8 @@
 
 Planejamento e acompanhamento de treinos. Monorepo com aplicativo mobile, interface web, API e tipos compartilhados.
 
+[![Quality checks](https://github.com/odevfigueiredo/fitplanner/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/odevfigueiredo/fitplanner/actions/workflows/ci.yml)
+
 ## Estrutura
 
 | Diretório | Responsabilidade |
