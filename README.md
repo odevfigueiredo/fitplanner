@@ -25,7 +25,7 @@ npm run prisma:migrate
 npm run build:shared
 ```
 
-Em terminais separados: `npm run dev:api`, `npm run dev:web`, `npm run dev:mobile`. Ajuste o endereço da API no cliente para sua rede de testes. Execute `npm test` e `npm run build` para validar o projeto. Os comandos foram extraídos do package.json; a instalação limpa e o comportamento nos dispositivos precisam ser confirmados pelo CI e testes manuais.
+Em terminais separados: `npm run dev:api`, `npm run dev:web`, `npm run dev:mobile`. Ajuste o endereço da API no cliente para sua rede de testes. Execute `npm test` e `npm run build` para validar o projeto. O CI executa `npm ci`, gera o cliente Prisma, roda a suíte de testes e compila os projetos. A validação em aparelho físico depende de um teste manual.
 
 ## Limites e evolução
 
