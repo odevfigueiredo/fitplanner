@@ -22,6 +22,12 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+      - name: Diagnose lockfile mismatch (temporary)
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          echo 'LOCK_DIFF_BEGIN'
+          git diff -- package-lock.json
+          echo 'LOCK_DIFF_END'
       - run: npm ci
       - run: npm run prisma:generate
       - run: npm test
