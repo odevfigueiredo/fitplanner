@@ -46,3 +46,17 @@ describe("dashboard streak calculation", () => {
     expect(streak).toBe(3);
   });
 });
+
+
+describe("regression boundaries", () => {
+  it("rejects an empty workout and invalid weekdays", () => {
+    expect(workoutCreateSchema.safeParse({ name: "Treino", exercises: [] }).success).toBe(false);
+    const exercise = { exerciseId: "example", sets: 3, reps: 10, restSeconds: 60, order: 0 };
+    expect(workoutCreateSchema.safeParse({ name: "Treino", dayOfWeek: 7, exercises: [exercise] }).success).toBe(false);
+    expect(workoutCreateSchema.safeParse({ name: "Treino", exercises: [{ ...exercise, sets: 0 }] }).success).toBe(false);
+  });
+  it("counts an empty history as zero and ignores duplicate days", () => {
+    expect(calculateWorkoutStreak([])).toBe(0);
+    expect(calculateWorkoutStreak([new Date("2026-05-05T10:00:00Z"), new Date("2026-05-05T20:00:00Z"), new Date("2026-05-04T10:00:00Z")])).toBe(2);
+  });
+});
