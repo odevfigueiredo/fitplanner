@@ -1,32 +1,24 @@
-# FitPlanner
+<p align="center">
+  <img src="apps/mobile/assets/images/fitplanner-mark.png" width="76" alt="" />
+</p>
 
-Planejamento e acompanhamento de treinos. Monorepo com aplicativo mobile, interface web, API e tipos compartilhados.
+<h1 align="center">FitPlanner</h1>
 
-[![Quality checks](https://github.com/odevfigueiredo/fitplanner/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/odevfigueiredo/fitplanner/actions/workflows/ci.yml)
+<p align="center">Planeje sessões de treino e acompanhe sua rotina na web e no celular.</p>
 
-## Estrutura
+<p align="center">
+  <a href="apps">Aplicativos</a> ·
+  <a href="docs/GUIA.md">Guia técnico</a> ·
+  <a href="README.en.md">English</a>
+</p>
 
-| Diretório | Responsabilidade |
-| --- | --- |
-| `apps/api` | Express, Prisma, MySQL e autenticação |
-| `apps/web` | Interface web |
-| `apps/mobile` | Aplicativo Expo |
-| `packages/shared` | Tipos e validação compartilhada |
+<p align="center">
+  <a href="https://github.com/odevfigueiredo/fitplanner/actions/workflows/ci.yml"><img src="https://github.com/odevfigueiredo/fitplanner/actions/workflows/ci.yml/badge.svg?branch=main" alt="Resultado da validação" /></a>
+</p>
 
-## Desenvolvimento local
+## O projeto
 
-Requisitos: Node.js 22, npm e Docker Compose. Use apenas dados fictícios. Copie `.env.example` para `.env` e `apps/api/.env.example` para `apps/api/.env`; ajuste valores e gere um segredo exclusivo. As senhas de exemplo são apenas para desenvolvimento. Não exponha o MySQL nem a API diretamente à internet.
+- A interface web e o aplicativo móvel usam uma API comum para organizar treinos.
+- Os dois clientes compartilham tipos e regras de validação para manter os registros consistentes.
 
-```sh
-npm ci
-npm run docker:up
-npm run prisma:generate
-npm run prisma:migrate
-npm run build:shared
-```
-
-Em terminais separados: `npm run dev:api`, `npm run dev:web`, `npm run dev:mobile`. Ajuste o endereço da API no cliente para sua rede de testes. Execute `npm test` e `npm run build` para validar o projeto. O CI executa `npm ci`, gera o cliente Prisma, roda a suíte de testes e compila os projetos. A validação em aparelho físico depende de um teste manual.
-
-## Limites e evolução
-
-Projeto de desenvolvimento. Não é orientação médica. Validar autenticação, isolamento entre usuários, persistência de treinos, acessibilidade e recuperação antes de produção. Licenciamento e direitos das dependências devem ser revisados antes de redistribuição; nenhuma licença é concedida por este README.
+> Projeto em desenvolvimento. Use dados fictícios nos testes.
